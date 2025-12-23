@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h4>Purchase History Over Time</h4>
+<canvas id="expChart" width="400" height="150"></canvas>
+<script>
+  var ctx = document.getElementById('expChart').getContext('2d');
+  var expChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: {{ labels|safe }},
+      datasets: [{
+        label: 'Monthly Spending',
+        data: {{ data|safe }},
+        backgroundColor: 'rgba(13,110,253,0.2)',
+        borderColor: 'rgba(13,110,253,1)',
+        borderWidth: 2
+      }]
+    },
+    options: { scales: { y: { beginAtZero:true } } }
+  });
+</script>
+{% endblock %}

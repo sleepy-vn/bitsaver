@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h4>Budgets</h4>
+<a href="{% url 'budget-create' %}" class="btn btn-primary mb-2">Add Budget</a>
+<ul class="list-group">
+    {% for budget in budgets %}
+    <li class="list-group-item">
+        {{ budget.title }} — ${{ budget.amount }} [{{ budget.start_date }} to {{ budget.end_date }}]
+    </li>
+    {% endfor %}
+</ul>
+{% endblock %}
